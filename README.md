@@ -6,6 +6,16 @@ Foundation primitives absorbed from the restored v0.3 stack:
 - DEFLATE/inflate/gzip/zlib/XZ/7z/LZMA and checksums
 - MD5/RIPEMD-128/SHA-2/AES/Blowfish/TEA/PDG crypto helpers
 - charset conversion tables
+- ITU-T T.4/T.6 fax codec (`quirewise/base/ccitt.h`): Group 4 decode with the
+  complete 2D mode set, Group 4 horizontal-mode encoding, one-dimensional
+  Group 3 decode/encode
+- minimal grayscale PNG encoder (`quirewise/base/png.h`) for image payloads
+  that must travel through the IR as self-describing bytes
+- JBIG2 codec (`quirewise/base/jbig2.h`): MQ arithmetic coder, generic-region
+  decoding (templates 0-3, custom AT, TPGDON) and template-0 encoding, MMR
+  (T.6), single-page embedded/sequential segment framing, striped pages and
+  arithmetic symbol-dictionary + text-region decoding (including imports and
+  retained coding statistics)
 
 This package is intentionally dependency-free except for libc. It does **not**
 link an external v0.3 install tree and has no objcopy/prefix step; every exported
