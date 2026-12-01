@@ -37,7 +37,8 @@ target_include_directories(quirewise_base
         "${CMAKE_CURRENT_SOURCE_DIR}/src/v03/compression/src"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/v03/compression/src/internal"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/v03/charset/src"
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/v03/crypto/src")
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/v03/crypto/src"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/v03/jp2")
 
 install(TARGETS quirewise_base EXPORT QuirewiseBaseTargets
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}

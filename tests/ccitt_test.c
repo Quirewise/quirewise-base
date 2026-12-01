@@ -267,6 +267,35 @@ static void test_external_fixture(void) {
     free(pbm);
 }
 
+static void roundtrip_g3_2d(unsigned width, unsigned height, int kind) {
+    size_t stride = qwbase_ccitt_row_bytes(width);
+    size_t bits_size = stride * (size_t)height;
+    unsigned char *bits = (unsigned char *)calloc(1, bits_size);
+    size_t bound = qwbase_ccitt_g3_2d_bound(width, height);
+    unsigned char *encoded = (unsigned char *)calloc(1, bound);
+    unsigned char *decoded = (unsigned char *)calloc(1, bits_size);
+    size_t encoded_size = 0;
+    if (bits == NULL || encoded == NULL || decoded == NULL) {
+        failures++;
+        fprintf(stderr, "ccitt_test: g3 2d allocation failed\n");
+        free(bits);
+        free(encoded);
+        free(decoded);
+        return;
+    }
+    fill_pattern(bits, width, height, kind);
+    check(qwbase_ccitt_g3_2d_encode(bits, bits_size, width, height, encoded,
+                                    bound, &encoded_size) == 1,
+          "g3 2d encode");
+    check(qwbase_ccitt_g3_2d_decode(encoded, encoded_size, width, height,
+                                    decoded, bits_size) == 1,
+          "g3 2d decode");
+    check(memcmp(bits, decoded, bits_size) == 0, "g3 2d roundtrip");
+    free(bits);
+    free(encoded);
+    free(decoded);
+}
+
 static void test_minimal_streams(void) {
     static const unsigned char white_bit[] = {0x80u};
     static const unsigned char black_bits[] = {0x26u, 0xA2u, 0x80u};
@@ -313,7 +342,10 @@ int main(void) {
     roundtrip(2480u, 40u, 7, "g4 a4 width deterministic noise");
     for (kind = 0; kind <= 7; kind++) {
         roundtrip_g3(257u, 9u, kind);
+        roundtrip_g3_2d(257u, 9u, kind);
     }
+    roundtrip_g3_2d(1728u, 6u, 3);
+    roundtrip_g3_2d(2480u, 40u, 7);
     test_minimal_streams();
     test_external_fixture();
     test_rejects();

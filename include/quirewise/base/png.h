@@ -6,10 +6,10 @@
  *
  * Used where an intermediate raster is needed inside the toolkit, for example
  * when a PDF image stream is decoded into the Document IR and must be carried
- * as a self-describing byte payload. Only non-interlaced grayscale output is
- * produced: 8 bits per pixel, filter type 0 rows, DEFLATE (RFC 1951) inside a
- * zlib wrapper (RFC 1950), which is what the reader-side image decoders of the
- * other packages already understand.
+ * as a self-describing byte payload. Only non-interlaced grayscale and RGB
+ * output is produced: 8 bits per sample, filter type 0 rows, DEFLATE (RFC 1951)
+ * inside a zlib wrapper (RFC 1950), which is what the reader-side image
+ * decoders of the other packages already understand.
  */
 
 #include <stddef.h>
@@ -33,6 +33,17 @@ size_t qwbase_png_gray8_bound(uint32_t width, uint32_t height);
 int qwbase_png_encode_gray8(const uint8_t *pixels, uint32_t width,
                             uint32_t height, uint8_t *out,
                             size_t out_capacity, size_t *out_size);
+
+/* Upper bound for qwbase_png_encode_rgb8 output. */
+size_t qwbase_png_rgb8_bound(uint32_t width, uint32_t height);
+
+/*
+ * Encodes width*height RGB triples (row-major, no padding) as a PNG.
+ * Returns 1 on success and writes the byte length through out_size.
+ */
+int qwbase_png_encode_rgb8(const uint8_t *pixels, uint32_t width,
+                           uint32_t height, uint8_t *out,
+                           size_t out_capacity, size_t *out_size);
 
 #ifdef __cplusplus
 }

@@ -48,6 +48,18 @@ int qwbase_ccitt_g3_1d_decode(const uint8_t *data, size_t size, uint32_t width,
                               uint32_t height, uint8_t *out,
                               size_t out_capacity);
 
+/* T.4 two-dimensional (K > 0) decoding and encoding. */
+int qwbase_ccitt_g3_2d_decode(const uint8_t *data, size_t size, uint32_t width,
+                              uint32_t height, uint8_t *out,
+                              size_t out_capacity);
+
+/* Upper bound for qwbase_ccitt_g3_2d_encode output. */
+size_t qwbase_ccitt_g3_2d_bound(uint32_t width, uint32_t height);
+
+int qwbase_ccitt_g3_2d_encode(const uint8_t *bits, size_t bits_size,
+                              uint32_t width, uint32_t height, uint8_t *out,
+                              size_t out_capacity, size_t *out_size);
+
 /* Upper bound for qwbase_ccitt_g4_encode output. */
 size_t qwbase_ccitt_g4_bound(uint32_t width, uint32_t height);
 
