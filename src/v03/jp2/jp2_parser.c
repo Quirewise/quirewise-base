@@ -1,4 +1,5 @@
 #include "jp2_compat.h"
+#include <limits.h>
 #include "jp2_packed_headers.h"
 #include "jp2_packet_body.h"
 #include "jp2_packet_header.h"
