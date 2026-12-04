@@ -1,5 +1,5 @@
 ﻿cmake_minimum_required(VERSION 3.21)
-project(QuirewiseBase VERSION 0.8.0 LANGUAGES C)
+project(QuirewiseBase VERSION 0.9.0 LANGUAGES C)
 
 # Foundation package absorbed from the restored v0.3 runtime, compression,
 # crypto and charset libraries. Public names are qwbase_*; there is no
